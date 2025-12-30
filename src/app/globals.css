@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background-light: #ffffff;
+  --background-dark: #020202;
+  --foreground: #ffffff;
+  --font-geist-sans: 'Geist Sans', sans-serif;
+  --font-geist-mono: 'Geist Mono', monospace;
+
+  --yellow: #fffc00;
+  --black: #020202;
 }
 
 @theme inline {
@@ -12,15 +18,128 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+body {
+  background: var(--background--light);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+//====================================================================  
+// COMNPONENT STYLES
+//====================================================================
+*/
+
+
+.navbar {
+  background-color: var(--yellow);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+}
+
+.navbar .menu-items {
+  display: flex;
+  gap: 1rem;
+  color: var(--black);
+}
+
+.footer {
+  background-color: var(--yellow);
+  padding: 1rem;
+  text-align: center;
+  color: var(--black);
+  bottom: 0;
+  position: fixed;
+  width: 100%;
+}
+
+
+/*
+//====================================================================  
+// PAGE STYLES
+// ====================================================================
+*/
+
+/* 1. Define the Keyframes for the movement */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 2. Apply to the Hero section */
+.hero {
+  text-align: center;
+  margin: 0 40px 80px 40px;
+  padding-bottom: 80px;
+  /* Added padding to see the gradient better */
+
+  /* Create a wide gradient so there is room to "move" */
+  background: linear-gradient(-45deg,
+      var(--yellow),
+      var(--background-light),
+      var(--yellow),
+      #fff980);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+
+  border-radius: 20px;
+  /* Optional: rounds the edges of your hero box */
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-container {
+  padding-top: 60px;
+  text-align: center;
+  margin: 0 40px 80px 40px;
+  padding-bottom: 80px;
+  /* Added padding to see the gradient better */
+
+  border-radius: 20px;
+  /* Optional: rounds the edges of your hero box */
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* The rest of your existing styles... */
+.hero-container h1 {
+  padding-top: 50px;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--black);
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+}
+
+.hero-container img {
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  width: 80px;
+  height: 80px;
+  display: inline-block;
+}
+
+.caption {
+  font-family: var(--font-geist-mono);
+  font-size: 1rem;
+  color: var(--black);
+  margin-top: 1rem;
 }
